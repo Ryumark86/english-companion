@@ -1,0 +1,158 @@
+===============================================================================
+ EMMA - INFORMACION DEL AVATAR
+===============================================================================
+Proyecto: english-companion
+Fecha de este diseno: diciembre 2026
+Estilo: ilustracion moderna, paleta indigo + coral
+===============================================================================
+
+
+1. ARCHIVOS DONDE VIVE EL AVATAR
+-------------------------------------------------------------------------------
+- public/assets/avatar.svg   -> icono de la PWA, favicon y vista grande.
+- public/index.html          -> copia del mismo SVG, inline, con animaciones.
+- public/styles.css          -> animaciones (parpadeo, boca, flotacion, destellos,
+                                anillo degradado y brillo al hablar).
+- public/sw.js               -> cache 'emma-v9' (si cambias el avatar, sube la
+                                version del cache, ej. emma-v10).
+
+IMPORTANTE: el avatar esta DUPLICADO. Si lo editas, actualiza las dos copias:
+el archivo .svg y el bloque <svg id="avatar"> dentro de index.html.
+
+
+2. PALETA DE COLORES
+-------------------------------------------------------------------------------
+Fondo (degradado radial):
+  #4654a3  centro
+  #28305f  medio
+  #0f132a  borde
+
+Halo turquesa (detras de la cabeza):
+  #6fe3ff  con opacidades 0.38 / 0.10 / 0.00
+
+Piel (degradado vertical):
+  #ffe6d1  arriba
+  #f9caa7  medio
+  #eeb28c  abajo
+  Sombra de cuello: #d8946f (35%)
+  Sombra de frente: #e8a880 (18%)
+
+Pelo (degradado diagonal):
+  #8a4530  claro
+  #6b3021  medio
+  #411a10  oscuro
+  Brillo del pelo: #c97250
+
+Blusa (degradado vertical):
+  #ff9382  arriba
+  #dd5563  abajo
+  Cuello: #ffe9df
+
+Ojos:
+  Iris: #6ae6cd -> #2a9d9a -> #17646f
+  Pupila: #1b2033
+  Brillo: #ffffff
+  Linea de pestanas: #2a1712
+  Cejas: #5b2a1e
+
+Rostro:
+  Rubor: #ff8f7a (32%)
+  Nariz: #d89b7e
+  Boca: #8e2b40 (interior), #fff8f5 (dientes), #e0657a (lengua),
+         #b8425a (labio superior)
+
+Decoracion:
+  Pendientes: #ffd27a
+  Destellos: #ffe7a8 y #bfe6ff
+  Borde exterior: #bcd0ff (18%)
+
+
+3. ESTRUCTURA DE CAPAS (de atras hacia adelante)
+-------------------------------------------------------------------------------
+1.  Circulo de fondo (radio 96 sobre lienzo 200x200) + halo turquesa.
+2.  Hombros / blusa coral + cuello blanco en V.
+3.  Cuello y sombra bajo la barbilla.
+4.  Pelo trasero largo (con mechones laterales).
+5.  Orejas y pendientes.
+6.  Cara (elipse centrada en 100,101; radio 45 x 52).
+7.  Flequillo / pelo delantero + brillo.
+8.  Cejas.
+9.  Ojos (grupo id="eyes").
+10. Rubor, nariz.
+11. Boca (grupo id="mouth").
+12. Destellos animados.
+13. Borde circular de luz.
+
+Elementos recortados con <clipPath id="frame"> (circulo 96) para que pelo,
+ropa y cuerpo no se salgan del circulo.
+
+
+4. ANIMACIONES (definidas en styles.css)
+-------------------------------------------------------------------------------
+- #eyes: parpadeo cada 6 s (keyframes blink, scaleY).
+- #mouth: boca al hablar (keyframes talk, 0.16 s alternando escala)
+          y al escuchar (keyframes listenMouth).
+- .avatar: flotacion suave (keyframes floaty, 6 s).
+- .sparkle: destellos que titilan y rotan (keyframes twinkle, 4 s).
+- .avatar-wrap::before: anillo conico indigo/coral/dorado alrededor.
+- .avatar.speaking: brillo coral cuando Emma habla.
+
+REQUISITOS PARA QUE FUNCIONEN LAS ANIMACIONES:
+  - Los ojos deben estar dentro de un grupo con  id="eyes".
+  - La boca debe estar dentro de un grupo con  id="mouth".
+  - El SVG debe tener la clase "avatar" y el id "avatar".
+  - Mantener viewBox="0 0 200 200".
+Si tu avatar nuevo no tiene esos ids, hay que agregarlos o adaptar el CSS/JS.
+
+
+5. COMO REEMPLAZAR EL AVATAR
+-------------------------------------------------------------------------------
+Opcion A - Editar el SVG existente (recomendado, conserva animaciones):
+  1. Abre public/assets/avatar.svg en Inkscape, Figma o Boxy SVG.
+  2. Cambia colores, pelo, ropa, accesorios, etc.
+  3. Guarda el SVG.
+  4. Copia el mismo contenido al bloque <svg id="avatar"> de index.html.
+  5. Sube la version del cache en public/sw.js (emma-v9 -> emma-v10).
+  6. Recarga con Ctrl+F5. En el movil, cierra y reabre la PWA.
+
+Opcion B - Avatar de un generador online:
+  1. Disenalo en DiceBear, Avataaars, Canva, Picrew, etc.
+  2. Descarga preferiblemente en SVG (si es PNG, pierdes parpadeo y boca).
+  3. Guardalo como public/assets/avatar.svg (o .png).
+  4. Anade los ids "eyes" y "mouth" si es SVG.
+  5. Actualiza index.html y el cache del service worker.
+  6. Si es PNG, avisar para adaptar la animacion (solo brillo/movimiento).
+
+Opcion C - Avatar generado con IA:
+  1. Genera el retrato (Bing Image Creator, Leonardo, Ideogram...).
+  2. Recortalo en circulo (Canva o remove.bg).
+  3. Guardalo como public/assets/avatar.png.
+  4. Habra que ajustar el codigo para usar la imagen en lugar del SVG inline.
+
+
+6. HERRAMIENTAS PARA DISENAR
+-------------------------------------------------------------------------------
+- DiceBear Playground .... https://www.dicebear.com/playground/
+- Avataaars Generator .... https://getavataaars.com/
+- Canva .................. https://www.canva.com/
+- Picrew ................. https://picrew.me/
+- Inkscape (escritorio) .. https://inkscape.org/
+- Figma (web) ............ https://www.figma.com/
+- Boxy SVG ............... https://boxy-svg.com/
+- Remove background ...... https://www.remove.bg/
+
+
+7. DONDE VER EL AVATAR
+-------------------------------------------------------------------------------
+- En la app:            http://localhost:3000  (barra superior, 64 px)
+- En grande:            http://localhost:3000/assets/avatar.svg
+- Archivo local:        public/assets/avatar.svg
+
+
+8. NOTA SOBRE LA PERSONALIDAD
+-------------------------------------------------------------------------------
+Este archivo describe solo la FIGURA (aspecto visual).
+El comportamiento, idioma, nivel y tono de Emma estan en el prompt del
+servidor: funcion buildSystemPrompt() en server/index.js.
+
+===============================================================================

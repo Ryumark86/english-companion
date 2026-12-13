@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#141a2e" />
+  <title>Emma · English Companion</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/assets/avatar.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/avatar.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="pinGate" class="pin-gate" hidden>
+    <form id="pinForm" class="pin-card">
+      <img class="pin-avatar" src="/assets/avatar.svg" alt="" />
+      <h1>Emma · English Companion</h1>
+      <p class="sub">Ingresa el PIN para entrar.</p>
+      <input
+        id="pinInput"
+        class="pin-input"
+        type="password"
+        inputmode="numeric"
+        autocomplete="off"
+        maxlength="12"
+        placeholder="PIN"
+        aria-label="PIN de acceso"
+        required
+      />
+      <button id="pinSubmit" class="btn primary" type="submit">Entrar</button>
+      <p id="pinError" class="pin-error" role="alert"></p>
+      <p class="pin-note">Acceso privado. Si no tienes el PIN, pídeselo a quien comparte la app.</p>
+    </form>
+  </div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="avatar-wrap" id="avatarWrap">
+        <div class="listen-ring" aria-hidden="true"></div>
+        <svg class="avatar" id="avatar" viewBox="0 0 200 200" role="img" aria-label="Emma, tu tutora de ingles">
+          <defs>
+            <radialGradient id="bg" cx="50%" cy="32%" r="78%">
+              <stop offset="0%" stop-color="#4654a3" />
+              <stop offset="55%" stop-color="#28305f" />
+              <stop offset="100%" stop-color="#0f132a" />
+            </radialGradient>
+            <radialGradient id="halo" cx="50%" cy="45%" r="50%">
+              <stop offset="0%" stop-color="#6fe3ff" stop-opacity="0.38" />
+              <stop offset="55%" stop-color="#6fe3ff" stop-opacity="0.1" />
+              <stop offset="100%" stop-color="#6fe3ff" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffe6d1" />
+              <stop offset="55%" stop-color="#f9caa7" />
+              <stop offset="100%" stop-color="#eeb28c" />
+            </linearGradient>
+            <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#8a4530" />
+              <stop offset="45%" stop-color="#6b3021" />
+              <stop offset="100%" stop-color="#411a10" />
+            </linearGradient>
+            <linearGradient id="hairLight" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#c97250" stop-opacity="0.9" />
+              <stop offset="100%" stop-color="#c97250" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="blouse" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ff9382" />
+              <stop offset="100%" stop-color="#dd5563" />
+            </linearGradient>
+            <linearGradient id="iris" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#6ae6cd" />
+              <stop offset="60%" stop-color="#2a9d9a" />
+              <stop offset="100%" stop-color="#17646f" />
+            </linearGradient>
+            <clipPath id="frame">
+              <circle cx="100" cy="100" r="96" />
+            </clipPath>
+          </defs>
+
+          <circle cx="100" cy="100" r="96" fill="url(#bg)" />
+          <circle cx="100" cy="100" r="96" fill="url(#halo)" />
+
+          <g clip-path="url(#frame)">
+            <!-- shoulders / blouse -->
+            <path d="M14 200 C20 170 52 156 100 156 C148 156 180 170 186 200 Z" fill="url(#blouse)" />
+            <path d="M86 157 L100 181 L96 185 L81 160 Z" fill="#ffe9df" opacity="0.95" />
+            <path d="M114 157 L100 181 L104 185 L119 160 Z" fill="#ffe9df" opacity="0.95" />
+
+            <!-- neck -->
+            <path d="M89 138 L111 138 L112 164 C107 168 93 168 88 164 Z" fill="url(#skin)" />
+            <ellipse cx="100" cy="140" rx="13" ry="6" fill="#d8946f" opacity="0.35" />
+
+            <!-- hair back -->
+            <path d="M44 116 C38 62 62 30 100 30 C138 30 162 62 156 116 C158 146 166 172 162 192 C150 186 146 168 146 148 C138 156 130 152 128 142 C120 150 80 150 72 142 C70 152 62 156 54 148 C54 168 50 186 38 192 C34 172 42 146 44 116 Z" fill="url(#hair)" />
+            <path d="M46 120 C40 74 58 44 84 34 C66 46 56 76 58 120 C58 142 54 162 46 178 C44 158 48 140 46 120 Z" fill="url(#hairLight)" opacity="0.55" />
+
+            <!-- ears + earrings -->
+            <ellipse cx="54" cy="110" rx="8" ry="11" fill="url(#skin)" />
+            <ellipse cx="146" cy="110" rx="8" ry="11" fill="url(#skin)" />
+            <circle cx="54" cy="122" r="2.6" fill="#ffd27a" />
+            <circle cx="146" cy="122" r="2.6" fill="#ffd27a" />
+
+            <!-- face -->
+            <ellipse cx="100" cy="101" rx="45" ry="52" fill="url(#skin)" />
+            <path d="M55 96 C55 66 74 47 100 47 C126 47 145 66 145 96 C145 82 128 70 100 70 C72 70 55 82 55 96 Z" fill="#e8a880" opacity="0.18" />
+
+            <!-- hair front -->
+            <path d="M52 98 C48 60 70 34 100 34 C130 34 150 56 152 92 C146 74 136 64 122 62 C110 60 102 64 96 70 C84 80 66 78 58 98 Z" fill="url(#hair)" />
+            <path d="M152 92 C146 70 132 60 118 60 C134 58 150 68 152 92 Z" fill="url(#hairLight)" />
+            <path d="M150 94 C153 112 150 132 143 144 C146 124 145 108 142 100 Z" fill="url(#hair)" />
+
+            <!-- eyebrows -->
+            <path d="M68 91 Q79 85 90 90" fill="none" stroke="#5b2a1e" stroke-width="3.4" stroke-linecap="round" />
+            <path d="M110 90 Q121 85 132 91" fill="none" stroke="#5b2a1e" stroke-width="3.4" stroke-linecap="round" />
+
+            <!-- eyes -->
+            <g id="eyes">
+              <g class="eye">
+                <path d="M65 106 Q79 93 93 106 Q79 119 65 106 Z" fill="#ffffff" />
+                <circle cx="79" cy="107" r="6.4" fill="url(#iris)" />
+                <circle cx="79" cy="107" r="3.2" fill="#1b2033" />
+                <circle cx="81.4" cy="104.4" r="2" fill="#ffffff" />
+                <circle cx="76.8" cy="109.2" r="1.1" fill="#ffffff" opacity="0.75" />
+                <path d="M65 106 Q79 93 93 106" fill="none" stroke="#2a1712" stroke-width="3" stroke-linecap="round" />
+                <path d="M92 104 L96 101" fill="none" stroke="#2a1712" stroke-width="2" stroke-linecap="round" />
+              </g>
+              <g class="eye">
+                <path d="M107 106 Q121 93 135 106 Q121 119 107 106 Z" fill="#ffffff" />
+                <circle cx="121" cy="107" r="6.4" fill="url(#iris)" />
+                <circle cx="121" cy="107" r="3.2" fill="#1b2033" />
+                <circle cx="123.4" cy="104.4" r="2" fill="#ffffff" />
+                <circle cx="118.8" cy="109.2" r="1.1" fill="#ffffff" opacity="0.75" />
+                <path d="M107 106 Q121 93 135 106" fill="none" stroke="#2a1712" stroke-width="3" stroke-linecap="round" />
+                <path d="M135 104 L139 101" fill="none" stroke="#2a1712" stroke-width="2" stroke-linecap="round" />
+              </g>
+            </g>
+
+            <!-- cheeks -->
+            <ellipse cx="63" cy="127" rx="9.5" ry="5.5" fill="#ff8f7a" opacity="0.32" />
+            <ellipse cx="137" cy="127" rx="9.5" ry="5.5" fill="#ff8f7a" opacity="0.32" />
+
+            <!-- nose -->
+            <path d="M100 115 Q95 124 100 126 Q103 126 103 121" fill="none" stroke="#d89b7e" stroke-width="2.4" stroke-linecap="round" />
+
+            <!-- mouth -->
+            <g id="mouth">
+              <path d="M86 135 Q100 130 114 135 Q110 149 100 149 Q90 149 86 135 Z" fill="#8e2b40" />
+              <path d="M88 136 Q100 132 112 136 Q100 140 88 136 Z" fill="#fff8f5" opacity="0.95" />
+              <ellipse cx="100" cy="145" rx="5.6" ry="3" fill="#e0657a" />
+              <path d="M86 135 Q100 130 114 135" fill="none" stroke="#b8425a" stroke-width="1.6" stroke-linecap="round" />
+            </g>
+          </g>
+
+          <!-- sparkles -->
+          <path class="sparkle" d="M46 43 L47.8 48.2 L53 50 L47.8 51.8 L46 57 L44.2 51.8 L39 50 L44.2 48.2 Z" fill="#ffe7a8" opacity="0.9" />
+          <path class="sparkle delay" d="M155 64.5 L156.4 68.6 L160.5 70 L156.4 71.4 L155 75.5 L153.6 71.4 L149.5 70 L153.6 68.6 Z" fill="#ffe7a8" opacity="0.75" />
+          <circle class="sparkle delay" cx="162" cy="148" r="1.8" fill="#bfe6ff" opacity="0.6" />
+
+          <circle cx="100" cy="100" r="96" fill="none" stroke="#bcd0ff" stroke-opacity="0.18" stroke-width="2" />
+        </svg>
+      </div>
+
+      <div class="who">
+        <h1 id="tutorName">Emma</h1>
+        <p id="status" class="status">En linea</p>
+      </div>
+
+      <div class="top-actions">
+        <select id="level" title="Tu nivel de ingles" aria-label="Nivel de ingles">
+          <option value="A1">A1</option>
+          <option value="A2">A2</option>
+          <option value="B1" selected>B1</option>
+          <option value="B2">B2</option>
+          <option value="C1">C1</option>
+        </select>
+        <button id="voiceToggle" class="chip on" type="button" title="Activar o desactivar la voz">Voz: ON</button>
+      </div>
+    </header>
+
+    <main id="chat" class="chat" aria-live="polite">
+      <div class="msg bot">
+        <div class="bubble">Hi! I'm Emma, your English tutor. Let's practice together. How are you today?</div>
+      </div>
+    </main>
+
+    <section id="studyView" class="view" hidden aria-label="Repaso de errores">
+      <div class="view-head">
+        <h2>Repaso de errores</h2>
+        <p id="reviewSummary" class="sub">Practica lo que Emma te corregio.</p>
+      </div>
+
+      <div id="reviewEmpty" class="empty" hidden>
+        <p id="reviewEmptyText"></p>
+      </div>
+
+      <div id="reviewCard" class="review-card" hidden>
+        <div class="review-top">
+          <span class="tag">Tu frase</span>
+          <span id="reviewCounter" class="counter"></span>
+        </div>
+        <p id="reviewWrong" class="quote"></p>
+        <div class="divider"></div>
+        <span class="tag">Correccion de Emma</span>
+        <p id="reviewRight" class="answer hidden-answer"></p>
+        <button id="revealBtn" class="btn primary" type="button">Mostrar correccion</button>
+        <div id="reviewActions" class="review-actions" hidden>
+          <button class="btn again" data-grade="again" type="button">Otra vez</button>
+          <button class="btn hard" data-grade="hard" type="button">Casi</button>
+          <button class="btn good" data-grade="good" type="button">Lo sabia</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="progressView" class="view" hidden aria-label="Progreso">
+      <div class="view-head">
+        <h2>Tu progreso</h2>
+        <p class="sub">Constancia antes que intensidad. Un poco cada dia.</p>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat"><strong id="statStreak">0</strong><span>dias de racha</span></div>
+        <div class="stat"><strong id="statActive">0</strong><span>dias activos</span></div>
+        <div class="stat"><strong id="statMessages">0</strong><span>mensajes</span></div>
+        <div class="stat"><strong id="statReviews">0</strong><span>repasos hoy</span></div>
+        <div class="stat"><strong id="statCorrections">0</strong><span>correcciones</span></div>
+        <div class="stat"><strong id="statMastered">0</strong><span>dominadas</span></div>
+      </div>
+
+      <h3 class="section-title">Ultimos 7 dias</h3>
+      <div id="weekChart" class="week"></div>
+
+      <h3 class="section-title">Historias</h3>
+      <p id="storyProgressText" class="sub"></p>
+      <div class="progress-track"><div id="storyBar" class="progress-fill"></div></div>
+
+      <h3 class="section-title">Pendientes</h3>
+      <p id="progressDue" class="sub"></p>
+    </section>
+
+    <section id="storiesView" class="view" hidden aria-label="Historias">
+      <div class="view-head">
+        <h2>Historias</h2>
+        <p id="storySummary" class="sub">Escucha, repite y compárate frase por frase.</p>
+      </div>
+      <div id="levelChips" class="chips" role="tablist" aria-label="Filtrar por nivel"></div>
+      <div id="storyList" class="story-list"></div>
+    </section>
+
+    <section id="playerView" class="view" hidden aria-label="Practica de shadowing">
+      <button id="playerBack" class="back-link" type="button">← Todas las historias</button>
+      <div class="view-head">
+        <h2 id="playerTitle"></h2>
+        <p id="playerMeta" class="sub"></p>
+      </div>
+
+      <div class="player-card">
+        <div class="player-top">
+          <span id="playerCounter" class="counter"></span>
+          <div class="player-tools">
+            <button id="hideToggle" class="chip small" type="button">Escucha primero</button>
+            <select id="speedSel" class="chip small" aria-label="Velocidad de la voz">
+              <option value="0.7">0.7x</option>
+              <option value="0.85">0.85x</option>
+              <option value="1">1x</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="autoMic" class="mic-toggle on" type="button" aria-pressed="true">
+          <span class="dot"></span>
+          <span id="autoMicLabel">Micrófono automático: ON</span>
+        </button>
+
+        <p id="phraseEn" class="phrase"></p>
+        <p id="phraseEs" class="phrase-es" hidden></p>
+        <button id="translationBtn" class="btn ghost" type="button">Ver traducción</button>
+
+        <div class="player-actions">
+          <button id="listenBtn" class="btn primary" type="button">Escuchar</button>
+          <button id="recordBtn" class="btn record" type="button">Repetir y comparar</button>
+        </div>
+
+        <div id="shadowResult" class="shadow-result" hidden>
+          <div class="score-row">
+            <strong id="scoreNum">0%</strong>
+            <span id="scoreLabel"></span>
+          </div>
+          <p id="scoreWords" class="score-words"></p>
+          <p id="scoreTip" class="sub"></p>
+        </div>
+
+        <div class="player-nav">
+          <button id="prevBtn" class="btn ghost" type="button">Anterior</button>
+          <button id="nextBtn" class="btn" type="button">Siguiente</button>
+        </div>
+      </div>
+
+      <button id="playAllBtn" class="btn ghost wide" type="button">Escuchar toda la historia</button>
+
+      <div id="finishPanel" class="review-card finish" hidden>
+        <h3>Historia completada</h3>
+        <p class="sub">Responde las preguntas en voz alta y luego compara con la respuesta.</p>
+        <div id="finishQuestions" class="questions"></div>
+        <button id="restartBtn" class="btn ghost" type="button">Repetir historia</button>
+      </div>
+    </section>
+
+    <footer id="composer" class="composer">
+      <button id="micBtn" class="mic" type="button" title="Hablar" aria-label="Hablar">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z" fill="currentColor"/>
+          <path d="M18 11a6 6 0 0 1-12 0M12 17v4M8 21h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <textarea id="input" rows="1" placeholder="Escribe o pulsa el microfono para hablar..." autocomplete="off"></textarea>
+      <button id="sendBtn" class="send" type="button" title="Enviar" aria-label="Enviar">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M4 12l16-8-6 16-3-6-7-2Z" fill="currentColor"/>
+        </svg>
+      </button>
+    </footer>
+
+    <nav class="tabbar" aria-label="Secciones">
+      <button class="tab active" data-view="chat" type="button">Chat</button>
+      <button class="tab" data-view="stories" type="button">Historias</button>
+      <button class="tab" data-view="study" type="button">Repaso <span id="dueBadge" class="badge" hidden>0</span></button>
+      <button class="tab" data-view="progress" type="button">Progreso</button>
+    </nav>
+  </div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

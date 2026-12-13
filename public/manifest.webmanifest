@@ -1,0 +1,26 @@
+{
+  "name": "Emma · English Companion",
+  "short_name": "Emma English",
+  "description": "Tu tutora de ingles con voz, avatar y conversacion.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e1220",
+  "theme_color": "#141a2e",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/assets/avatar.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/avatar.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
