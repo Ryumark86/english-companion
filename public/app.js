@@ -1372,6 +1372,13 @@ document.querySelectorAll('.tab').forEach((tab) => {
 /* ---------- Acceso con PIN ---------- */
 let pinPending = null;
 
+function fetchTimeout(url, options = {}, ms = 8000) {
+  if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+    return fetch(url, { ...options, signal: AbortSignal.timeout(ms) });
+  }
+  return fetch(url, options);
+}
+
 function askPin() {
   if (pinPending) return pinPending.promise;
 
@@ -1391,16 +1398,18 @@ function askPin() {
 
 async function checkAccess() {
   try {
-    const res = await fetch('/api/health', { cache: 'no-store' });
+    const res = await fetchTimeout('/api/health', { cache: 'no-store' }, 8000);
     if (!res.ok) return true;
     const health = await res.json();
     if (!health.pinRequired) return true;
   } catch {
+    // Si Render esta despertando o no hay red, no bloqueamos la app.
+    // El chat pedira el PIN si el servidor responde 401.
     return true;
   }
 
   try {
-    const res = await fetch('/api/auth', { cache: 'no-store' });
+    const res = await fetchTimeout('/api/auth', { cache: 'no-store' }, 8000);
     if (res.ok) return true;
   } catch {
     /* se pide el PIN igualmente */

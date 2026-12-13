@@ -1,4 +1,4 @@
-const CACHE = 'emma-v9';
+const CACHE = 'emma-v10';
 const SHELL = [
   '/',
   '/index.html',

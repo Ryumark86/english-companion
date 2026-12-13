@@ -13,8 +13,8 @@ Estilo: ilustracion moderna, paleta indigo + coral
 - public/index.html          -> copia del mismo SVG, inline, con animaciones.
 - public/styles.css          -> animaciones (parpadeo, boca, flotacion, destellos,
                                 anillo degradado y brillo al hablar).
-- public/sw.js               -> cache 'emma-v9' (si cambias el avatar, sube la
-                                version del cache, ej. emma-v10).
+- public/sw.js               -> cache 'emma-v10' (si cambias el avatar, sube la
+                                version del cache, ej. emma-v11).
 
 IMPORTANTE: el avatar esta DUPLICADO. Si lo editas, actualiza las dos copias:
 el archivo .svg y el bloque <svg id="avatar"> dentro de index.html.
@@ -112,7 +112,7 @@ Opcion A - Editar el SVG existente (recomendado, conserva animaciones):
   2. Cambia colores, pelo, ropa, accesorios, etc.
   3. Guarda el SVG.
   4. Copia el mismo contenido al bloque <svg id="avatar"> de index.html.
-  5. Sube la version del cache en public/sw.js (emma-v9 -> emma-v10).
+  5. Sube la version del cache en public/sw.js (emma-v10 -> emma-v11).
   6. Recarga con Ctrl+F5. En el movil, cierra y reabre la PWA.
 
 Opcion B - Avatar de un generador online:

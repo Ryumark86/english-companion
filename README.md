@@ -56,20 +56,22 @@ Render ejecuta el servidor Node en la nube y te da una URL HTTPS. La PC puede qu
 
 ### 1. Subir el codigo a GitHub
 
-El archivo `server/.env` esta ignorado por Git: la API key **no** se sube.
-
-```powershell
-cd C:\Users\Usuario\english-companion
-git init -b main
-git add .
-git commit -m "Emma English Companion"
-```
+El archivo `server/.env` esta ignorado por Git: la API key **no** se sube. El repositorio local ya esta inicializado y con el primer commit hecho.
 
 Crea un repositorio **vacio** en <https://github.com/new> (sin README) y luego:
 
 ```powershell
+cd C:\Users\Usuario\english-companion
 git remote add origin https://github.com/TU_USUARIO/english-companion.git
 git push -u origin main
+```
+
+Si algun dia partes de cero en otra carpeta, los comandos son:
+
+```powershell
+git init -b main
+git add .
+git commit -m "Emma English Companion"
 ```
 
 ### 2. Crear el servicio en Render
